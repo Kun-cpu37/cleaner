@@ -2,7 +2,14 @@
 
 Windows 原生桌面应用（Electron 壳）+ 安卓 APK。C 盘强力清理与内存加速，ColorOS 风格浅色玻璃界面。
 
-> Windows 安装版、绿色免安装版和安卓 APK 已作为 GitHub Release 附件发布；仓库主要保存源码、验收证据与构建说明。
+## 立即下载
+
+- 🖥️ **Windows 电脑安装包（推荐）**：[JingPanGuardian-Setup-1.0.0.exe](https://github.com/Kun-cpu37/cleaner/releases/download/v1.0.0/JingPanGuardian-Setup-1.0.0.exe)（约 71.2 MB）
+- 📦 **Windows 绿色免安装版**：[JingPanGuardian-1.0.0-win-x64.zip](https://github.com/Kun-cpu37/cleaner/releases/download/v1.0.0/JingPanGuardian-1.0.0-win-x64.zip)（约 96.9 MB）
+- 📱 **手机安卓 APK**：[JingPanGuardian-1.0.0.apk](https://github.com/Kun-cpu37/cleaner/releases/download/v1.0.0/JingPanGuardian-1.0.0.apk)（约 3.6 MB）
+- 📄 **全部下载附件**：[v1.0.0 Release 页面](https://github.com/Kun-cpu37/cleaner/releases/tag/v1.0.0)
+
+> 安装包和 APK 统一放在 GitHub Release 中；本仓库主要保存源码、验收证据与构建说明。安卓版为演示数据模式，Windows 清理功能请使用电脑版。
 
 ## 交付物（本目录）
 
