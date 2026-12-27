@@ -1,0 +1,13 @@
+{
+  "appId": "com.jingpan.guardian",
+  "appName": "净盘卫士",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#eef3fb"
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

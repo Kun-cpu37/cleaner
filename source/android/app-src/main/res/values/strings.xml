@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">净盘卫士</string>
+    <string name="title_activity_main">净盘卫士</string>
+    <string name="package_name">com.jingpan.guardian</string>
+    <string name="custom_url_scheme">com.jingpan.guardian</string>
+</resources>

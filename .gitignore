@@ -1,0 +1,13 @@
+# 大体积安装包通过 GitHub Releases 分发，不放入 Git 历史
+/*.exe
+/*.zip
+/*.apk
+
+# 依赖、构建缓存与本地配置
+**/node_modules/
+**/.gradle/
+**/dist/
+**/build-output/
+**/local.properties
+**/*.local
+*.log
