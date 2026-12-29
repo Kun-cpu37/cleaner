@@ -65,13 +65,13 @@ def main():
     strings = [
         ('CompanyName', 'JingPan Tools'),
         ('FileDescription', '净盘卫士 · 强力清理版 —— C 盘强力清理与内存加速'),
-        ('FileVersion', '1.0.0.0'),
+        ('FileVersion', '4.0.0.0'),
         ('InternalName', 'JingPanGuardian'),
         ('LegalCopyright', 'Copyright © 2026 JingPan Tools'),
         ('LegalTrademarks', '净盘卫士'),
         ('OriginalFilename', 'JingPanGuardian.exe'),
         ('ProductName', '净盘卫士 · 强力清理版'),
-        ('ProductVersion', '1.0.0.0'),
+        ('ProductVersion', '4.0.0.0'),
     ]
     version_data = build_vs_versioninfo(strings)
     group_data = build_group_icon(entries[:4])

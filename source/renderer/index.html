@@ -1,338 +1,323 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>净盘卫士 · 强力清理版</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>净盘卫士 · 强力清理版</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="ambient" aria-hidden="true">
-  <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
-</div>
+  <div class="ambient" aria-hidden="true">
+    <span class="blob b1"></span>
+    <span class="blob b2"></span>
+    <span class="blob b3"></span>
+  </div>
+  <div class="pointer-glow" id="pointerGlow" aria-hidden="true"></div>
 
-<div id="app">
-  <!-- 原生窗口标题栏 -->
-  <header id="titlebar">
-    <div class="tb-left">
-      <span class="tb-logo" id="tbLogo"></span>
-      <span class="tb-title">净盘卫士 <em>强力清理版</em></span>
-      <span class="tb-badge" id="adminBadge">管理员</span>
-    </div>
-    <div class="tb-menubar" id="menubar">
-      <div class="menu" data-menu="file"><button class="menu-btn glowable">文件(F)</button>
-        <div class="dropdown">
-          <button data-act="scan">开始智能扫描 <kbd>F5</kbd></button>
-          <button data-act="clean">一键强力清理 <kbd>Ctrl+Shift+C</kbd></button>
-          <hr>
-          <button data-act="exportReport">导出清理报告…</button>
-          <hr>
-          <button data-act="quit">退出 <kbd>Alt+F4</kbd></button>
+  <div class="app">
+    <!-- ============ 左侧导航 ============ -->
+    <aside class="sidebar">
+      <div class="brand">
+        <img class="brand-icon" src="../assets/icon.png" alt="">
+        <div class="brand-text">
+          <div class="brand-name">净盘卫士</div>
+          <div class="brand-sub">强力清理版 · 4.0</div>
         </div>
       </div>
-      <div class="menu" data-menu="view"><button class="menu-btn glowable">视图(V)</button>
-        <div class="dropdown">
-          <button data-act="nav" data-view="dashboard">存储仪表 <kbd>Ctrl+1</kbd></button>
-          <button data-act="nav" data-view="clean">强力清理 <kbd>Ctrl+2</kbd></button>
-          <button data-act="nav" data-view="memory">内存监控 <kbd>Ctrl+3</kbd></button>
-          <button data-act="nav" data-view="report">清理报告 <kbd>Ctrl+4</kbd></button>
-          <hr>
-          <button data-act="refreshMem">刷新内存状态 <kbd>Ctrl+R</kbd></button>
-        </div>
-      </div>
-      <div class="menu" data-menu="tools"><button class="menu-btn glowable">工具(T)</button>
-        <div class="dropdown">
-          <button data-act="memClean">一键释放内存 <kbd>Ctrl+M</kbd></button>
-          <button data-act="protect">管理受保护目录…</button>
-          <hr>
-          <button data-act="openData">打开数据目录</button>
-        </div>
-      </div>
-      <div class="menu" data-menu="help"><button class="menu-btn glowable">帮助(H)</button>
-        <div class="dropdown">
-          <button data-act="safety">安全清理说明</button>
-          <button data-act="about">关于 净盘卫士</button>
-        </div>
-      </div>
-    </div>
-    <div class="tb-right">
-      <button class="win-btn glowable" id="btnMin" title="最小化"><svg viewBox="0 0 12 12"><path d="M2 6h8" stroke="currentColor" stroke-width="1.3"/></svg></button>
-      <button class="win-btn glowable" id="btnMax" title="最大化/还原"><svg viewBox="0 0 12 12"><rect x="2.5" y="2.5" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
-      <button class="win-btn close glowable" id="btnClose" title="关闭"><svg viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.3"/></svg></button>
-    </div>
-  </header>
 
-  <div id="body">
-    <!-- 左侧导航 -->
-    <nav id="sidebar">
-      <div class="nav-group">
-        <button class="nav-item glowable active" data-view="dashboard"><span class="nav-ico" data-ico="gauge"></span><span class="nav-txt">存储仪表</span></button>
-        <button class="nav-item glowable" data-view="clean"><span class="nav-ico" data-ico="broom"></span><span class="nav-txt">强力清理</span><span class="nav-dot" id="navCleanDot" hidden></span></button>
-        <button class="nav-item glowable" data-view="memory"><span class="nav-ico" data-ico="chip"></span><span class="nav-txt">内存监控</span></button>
-        <button class="nav-item glowable" data-view="report"><span class="nav-ico" data-ico="report"></span><span class="nav-txt">清理报告</span></button>
-      </div>
-      <div class="side-card glass glowable" id="sideProtect">
-        <div class="side-shield" data-ico="shield"></div>
-        <div class="side-card-txt"><b>个人文件保护中</b><span id="sideProtectCount">— 个受保护目录</span></div>
-        <button class="mini-btn glowable" id="btnProtect">管理</button>
-      </div>
-      <div class="side-foot">
-        <span id="sideVersion">v1.0.0</span>
-        <span class="side-mode" id="sideMode">安装版</span>
-      </div>
-    </nav>
+      <nav class="nav" id="nav">
+        <button class="nav-item active" data-view="dashboard">
+          <svg viewBox="0 0 24 24" class="ic"><path d="M3 12a9 9 0 1 0 9-9"/><path d="M12 7v5l3 2"/></svg>
+          <span>存储仪表</span>
+        </button>
+        <button class="nav-item" data-view="clean">
+          <svg viewBox="0 0 24 24" class="ic"><path d="M4 7h16M9 7V5h6v2m-8 0 1 13h8l1-13"/><path d="M10 11v6M14 11v6"/></svg>
+          <span>强力清理</span>
+          <em class="nav-badge" id="navCleanBadge" hidden></em>
+        </button>
+        <button class="nav-item" data-view="memory">
+          <svg viewBox="0 0 24 24" class="ic"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M7 10v4M11 10v4M15 10v4M21 10v4"/></svg>
+          <span>内存监控</span>
+        </button>
+        <button class="nav-item" data-view="report">
+          <svg viewBox="0 0 24 24" class="ic"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg>
+          <span>清理报告</span>
+        </button>
+        <button class="nav-item" data-view="safety">
+          <svg viewBox="0 0 24 24" class="ic"><path d="M12 3l8 3v6c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+          <span>安全保护</span>
+        </button>
+      </nav>
 
-    <!-- 右侧内容区 -->
-    <main id="content">
-      <!-- 视图 1：存储仪表 -->
-      <section class="view active" id="view-dashboard">
-        <div class="view-head">
-          <div><h1>存储仪表</h1><p class="sub">C 盘空间与系统健康总览 · 数据实时测量</p></div>
-          <button class="btn primary glowable" id="btnScanDash"><span data-ico="scan"></span>开始智能扫描</button>
+      <div class="side-safe glass-card">
+        <span class="safe-dot"></span>
+        <div>
+          <div class="safe-title">个人目录全程保护</div>
+          <div class="safe-desc">文档、图片、视频、桌面、下载等不会被清理</div>
         </div>
-        <div class="dash-grid">
-          <div class="glass card disk-card glowable">
-            <div class="ring-wrap">
-              <svg viewBox="0 0 200 200" class="ring">
-                <defs>
-                  <linearGradient id="gDisk" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stop-color="#3d8bff"/><stop offset="1" stop-color="#00c2b8"/>
-                  </linearGradient>
-                </defs>
-                <circle cx="100" cy="100" r="86" class="ring-bg"/>
-                <circle cx="100" cy="100" r="86" class="ring-fg" id="diskRing" stroke="url(#gDisk)"/>
+      </div>
+    </aside>
+
+    <!-- ============ 主区域 ============ -->
+    <main class="main">
+      <header class="topbar">
+        <div class="page-title" id="pageTitle">存储仪表</div>
+        <div class="top-chips" id="topChips">
+          <span class="chip" id="chipDisk">C 盘 —</span>
+          <span class="chip" id="chipMem">内存 —</span>
+        </div>
+      </header>
+
+      <div class="content">
+        <!-- 存储仪表 -->
+        <section class="view active" id="view-dashboard">
+          <div class="dash-grid">
+            <div class="glass-card disk-hero">
+              <div class="disk-ring-wrap">
+                <svg viewBox="0 0 160 160" class="ring">
+                  <circle cx="80" cy="80" r="66" class="ring-bg"/>
+                  <circle cx="80" cy="80" r="66" class="ring-fg" id="diskRing" transform="rotate(-90 80 80)"/>
+                </svg>
+                <div class="ring-center">
+                  <div class="ring-pct" id="diskPct">—</div>
+                  <div class="ring-label">C 盘已用</div>
+                </div>
+              </div>
+              <div class="disk-meta">
+                <div class="disk-line"><span>已用空间</span><b id="diskUsed">—</b></div>
+                <div class="disk-line"><span>可用空间</span><b id="diskFree">—</b></div>
+                <div class="disk-line"><span>总容量</span><b id="diskTotal">—</b></div>
+                <div class="disk-note" id="diskDelta"></div>
+                <div class="btn-row">
+                  <button class="btn btn-primary" id="dashScanBtn">开始智能扫描</button>
+                  <button class="btn btn-ghost" id="dashCleanBtn">查看清理项</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="dash-cards">
+              <div class="glass-card stat-card">
+                <div class="stat-label">本次可清理</div>
+                <div class="stat-value warm" id="dashCleanBytes">—</div>
+                <div class="stat-sub" id="dashCleanSub">尚未扫描</div>
+              </div>
+              <div class="glass-card stat-card">
+                <div class="stat-label">当前内存占用</div>
+                <div class="stat-value blue" id="dashMemPct">—</div>
+                <div class="stat-sub" id="dashMemSub">—</div>
+              </div>
+              <div class="glass-card stat-card">
+                <div class="stat-label">上次释放空间</div>
+                <div class="stat-value green" id="dashLastFreed">—</div>
+                <div class="stat-sub" id="dashLastAt">暂无记录</div>
+              </div>
+              <div class="glass-card stat-card">
+                <div class="stat-label">受保护目录</div>
+                <div class="stat-value" id="dashProtected">—</div>
+                <div class="stat-sub">个人文件与自定义目录</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card quick-card">
+            <div class="section-head"><h3>一键操作</h3></div>
+            <div class="quick-row">
+              <button class="quick-btn" data-quick="scan">
+                <span class="qb-ic">🔍</span><span>智能扫描</span>
+              </button>
+              <button class="quick-btn" data-quick="clean">
+                <span class="qb-ic">🧹</span><span>强力清理</span>
+              </button>
+              <button class="quick-btn" data-quick="mem">
+                <span class="qb-ic">⚡</span><span>释放内存</span>
+              </button>
+              <button class="quick-btn" data-quick="report">
+                <span class="qb-ic">📊</span><span>查看报告</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 强力清理 -->
+        <section class="view" id="view-clean">
+          <div class="glass-card scan-bar">
+            <div class="scan-actions">
+              <button class="btn btn-primary" id="scanBtn">开始扫描</button>
+              <button class="btn btn-ghost" id="cancelScanBtn" hidden>取消扫描</button>
+              <label class="switch-line">
+                <input type="checkbox" id="includeInstaller" checked>
+                <span>包含临时目录里的安装包残留（.msi/.exe，超过24小时）</span>
+              </label>
+            </div>
+            <div class="scan-progress" id="scanProgress" hidden>
+              <div class="progress-track"><div class="progress-fill" id="scanFill"></div></div>
+              <div class="progress-text" id="scanText">准备中…</div>
+            </div>
+          </div>
+
+          <div class="clean-layout">
+            <div class="cat-list" id="catList">
+              <div class="empty-state" id="cleanEmpty">
+                <div class="empty-ic">🧹</div>
+                <div>还没有扫描结果</div>
+                <p>点击「开始扫描」，只统计系统缓存与临时文件；文档、图片、桌面、下载等不会出现在清理列表。</p>
+              </div>
+            </div>
+
+            <aside class="exclude-panel glass-card">
+              <div class="section-head"><h3>已排除的个人目录</h3><span class="count-pill" id="excludedCount">0</span></div>
+              <p class="panel-hint">这些位置被强制保护，不会被扫描进清理项，也不会被删除。</p>
+              <div class="excluded-list" id="excludedList"></div>
+            </aside>
+          </div>
+
+          <div class="clean-bar glass-card" id="cleanBar" hidden>
+            <label class="check-all">
+              <input type="checkbox" id="selectAll">
+              <span>全选</span>
+            </label>
+            <div class="clean-summary">
+              已选 <b id="selCount">0</b> 项，共 <b id="selBytes">0 B</b>
+            </div>
+            <div class="clean-bar-right">
+              <button class="btn btn-ghost" id="resetSelBtn">重置选择</button>
+              <button class="btn btn-danger" id="cleanBtn">一键强力清理</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 内存监控 -->
+        <section class="view" id="view-memory">
+          <div class="mem-hero glass-card">
+            <div class="mem-ring-wrap">
+              <svg viewBox="0 0 160 160" class="ring">
+                <circle cx="80" cy="80" r="66" class="ring-bg"/>
+                <circle cx="80" cy="80" r="66" class="ring-fg blue" id="memRing" transform="rotate(-90 80 80)"/>
               </svg>
               <div class="ring-center">
-                <b id="diskPct">—</b><span>C 盘已用</span>
+                <div class="ring-pct" id="memPct">—</div>
+                <div class="ring-label">内存占用</div>
               </div>
             </div>
-            <div class="disk-stats">
-              <div class="ds"><span>已用</span><b id="diskUsed">—</b></div>
-              <div class="ds"><span>可用</span><b id="diskFree">—</b></div>
-              <div class="ds"><span>总容量</span><b id="diskTotal">—</b></div>
-            </div>
-            <div class="disk-bar"><i id="diskBarFill"></i></div>
-            <p class="hint" id="diskHint">正在读取磁盘信息…</p>
-          </div>
-          <div class="dash-right">
-            <div class="glass card mem-mini glowable">
-              <div class="card-title"><span data-ico="chip"></span>内存占用 <button class="mini-btn glowable" id="btnMemMini">一键释放</button></div>
-              <div class="mem-mini-body">
-                <div class="ring-wrap small">
-                  <svg viewBox="0 0 200 200" class="ring">
-                    <defs><linearGradient id="gMem" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a5cff"/><stop offset="1" stop-color="#3d8bff"/></linearGradient></defs>
-                    <circle cx="100" cy="100" r="86" class="ring-bg"/>
-                    <circle cx="100" cy="100" r="86" class="ring-fg" id="memRingMini" stroke="url(#gMem)"/>
-                  </svg>
-                  <div class="ring-center"><b id="memPctMini">—</b><span>已用</span></div>
-                </div>
-                <div class="mem-mini-stats">
-                  <div class="ds"><span>已用</span><b id="memUsedMini">—</b></div>
-                  <div class="ds"><span>总量</span><b id="memTotalMini">—</b></div>
-                  <div class="ds"><span>可用</span><b id="memAvailMini">—</b></div>
-                </div>
+            <div class="mem-detail">
+              <div class="disk-line"><span>已用</span><b id="memUsed">—</b></div>
+              <div class="disk-line"><span>总量</span><b id="memTotal">—</b></div>
+              <div class="disk-line"><span>可用</span><b id="memAvail">—</b></div>
+              <div class="btn-row">
+                <button class="btn btn-primary" id="memReleaseBtn">一键释放内存</button>
+                <button class="btn btn-ghost" id="memRefreshBtn">刷新</button>
               </div>
-            </div>
-            <div class="glass card scan-sum glowable">
-              <div class="card-title"><span data-ico="broom"></span>可清理空间</div>
-              <div class="scan-sum-body">
-                <b class="big-num" id="dashCleanable">未扫描</b>
-                <span class="muted" id="dashCleanItems">点击上方按钮开始智能扫描</span>
-                <div class="cat-chips" id="dashCatChips"></div>
-              </div>
-              <button class="btn primary block glowable" id="btnGoClean">前往强力清理</button>
+              <p class="honest-note">说明：释放内存是把各进程暂时不用的工作集换出到页面文件，属于系统常规整理；物理内存不会凭空增加，部分常用程序可能需要重新加载。</p>
             </div>
           </div>
-        </div>
-        <div class="glass card protect-strip glowable">
-          <div class="card-title"><span data-ico="shield"></span>安全过滤 · 以下个人目录全程排除，绝不删除</div>
-          <div class="protect-chips" id="dashProtectChips"></div>
-        </div>
-      </section>
+          <div class="glass-card" id="memCompareCard" hidden>
+            <div class="section-head"><h3>本次释放前后对比</h3></div>
+            <div class="compare-grid">
+              <div class="compare-box"><div class="cb-label">清理前占用</div><div class="cb-val" id="beforePct">—</div><div class="cb-sub" id="beforeUsed">—</div></div>
+              <div class="compare-arrow">→</div>
+              <div class="compare-box"><div class="cb-label">清理后占用</div><div class="cb-val green" id="afterPct">—</div><div class="cb-sub" id="afterUsed">—</div></div>
+              <div class="compare-box highlight"><div class="cb-label">工作集收缩</div><div class="cb-val warm" id="freedMem">—</div><div class="cb-sub" id="trimmedCount">—</div></div>
+            </div>
+          </div>
+          <div class="glass-card">
+            <div class="section-head"><h3>最近释放记录</h3></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>时间</th><th>清理前</th><th>清理后</th><th>收缩量</th><th>处理进程</th></tr></thead>
+                <tbody id="memHistoryBody"><tr><td colspan="5" class="muted">暂无记录</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
 
-      <!-- 视图 2：强力清理 -->
-      <section class="view" id="view-clean">
-        <div class="view-head">
-          <div><h1>强力清理</h1><p class="sub">能清的全清 · 一个不留 · 个人文件零触碰</p></div>
-          <div class="head-actions">
-            <label class="switch glowable"><input type="checkbox" id="optInstaller" checked><i></i><span>安装包残留</span></label>
-            <button class="btn ghost glowable" id="btnRescan"><span data-ico="scan"></span>重新扫描</button>
+        <!-- 清理报告 -->
+        <section class="view" id="view-report">
+          <div class="report-actions">
+            <button class="btn btn-primary" id="exportLatestBtn" disabled>导出最近报告 HTML</button>
+            <button class="btn btn-ghost" id="refreshReportsBtn">刷新</button>
           </div>
-        </div>
-        <div id="scanIdle" class="glass card idle-card">
-          <div class="idle-ico" data-ico="scan"></div>
-          <h2>智能扫描引擎</h2>
-          <p>自动识别系统临时文件、浏览器缓存、系统日志与崩溃转储、Windows 更新残留、无用安装包与各类缓存目录。<br>扫描前已锁定个人目录保护名单，扫描结果按类别分组，逐项显示路径与占用。</p>
-          <button class="btn primary big glowable" id="btnScan"><span data-ico="scan"></span>开始智能扫描</button>
-        </div>
-        <div id="scanProgress" class="glass card progress-card" hidden>
-          <div class="scan-anim"><i></i><i></i><i></i></div>
-          <h2>正在扫描…</h2>
-          <p class="mono" id="scanPhase">准备中</p>
-          <div class="pbar"><i id="scanPbar"></i></div>
-          <p class="muted" id="scanCount">已枚举 0 个文件</p>
-        </div>
-        <div id="scanResult" hidden>
-          <div class="glass toolbar glowable">
-            <label class="check-all glowable"><input type="checkbox" id="checkAll" checked><i></i><span>全选</span></label>
-            <span class="sel-info">已选 <b id="selCount">0</b> 项 · 合计 <b id="selSize">0 B</b></span>
-            <span class="spacer"></span>
-            <button class="btn danger big glowable" id="btnClean"><span data-ico="bolt"></span>一键强力清理</button>
+          <div id="reportList" class="report-list">
+            <div class="empty-state"><div class="empty-ic">📄</div><div>还没有清理报告</div><p>完成一次清理后，这里会显示释放空间、分类明细和 C 盘前后对比。</p></div>
           </div>
-          <div id="catList"></div>
-          <div class="glass card excluded-card">
-            <div class="card-title shield-title"><span data-ico="shield"></span>受保护分区 · 已排除项（不参与清理）</div>
-            <p class="muted">以下目录被安全过滤机制严格排除，任何清理操作都不会触碰其中文件。</p>
-            <div id="excludedList"></div>
-          </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- 视图 3：内存监控 -->
-      <section class="view" id="view-memory">
-        <div class="view-head">
-          <div><h1>内存监控</h1><p class="sub">实时占用 · 一键释放 · 前后真实对比</p></div>
-          <button class="btn primary glowable" id="btnMemClean"><span data-ico="bolt"></span>一键释放内存</button>
-        </div>
-        <div class="mem-grid">
-          <div class="glass card mem-hero glowable">
-            <div class="ring-wrap large">
-              <svg viewBox="0 0 200 200" class="ring">
-                <defs><linearGradient id="gMem2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a5cff"/><stop offset="1" stop-color="#3d8bff"/></linearGradient></defs>
-                <circle cx="100" cy="100" r="86" class="ring-bg"/>
-                <circle cx="100" cy="100" r="86" class="ring-fg" id="memRing" stroke="url(#gMem2)"/>
-              </svg>
-              <div class="ring-center"><b id="memPct">—</b><span>内存占用</span></div>
-            </div>
-            <div class="mem-stats">
-              <div class="ds"><span>已用</span><b id="memUsed">—</b></div>
-              <div class="ds"><span>总量</span><b id="memTotal">—</b></div>
-              <div class="ds"><span>可用</span><b id="memAvail">—</b></div>
-            </div>
-            <div class="mem-bar"><i id="memBarFill"></i></div>
-            <p class="hint" id="memSource">数据来源：GlobalMemoryStatusEx · 每 3 秒刷新</p>
-          </div>
-          <div class="dash-right">
-            <div class="glass card glowable">
-              <div class="card-title"><span data-ico="report"></span>最近一次释放对比</div>
-              <div id="memCompare" class="compare-empty">尚未执行内存释放<br><span class="muted">点击右上角「一键释放内存」</span></div>
-            </div>
-            <div class="glass card glowable">
-              <div class="card-title"><span data-ico="chip"></span>释放历史</div>
-              <div id="memHistory" class="mem-history"><span class="muted">暂无记录</span></div>
+        <!-- 安全保护 -->
+        <section class="view" id="view-safety">
+          <div class="glass-card">
+            <div class="section-head"><h3>受保护的个人目录</h3></div>
+            <p class="panel-hint">以下目录由系统注册表、OneDrive 与默认位置自动识别；即使被误加入扫描范围，删除前也会二次拦截。</p>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>目录</th><th>类型</th><th>来源</th><th>状态</th></tr></thead>
+                <tbody id="autoProtectBody"></tbody>
+              </table>
             </div>
           </div>
-        </div>
-      </section>
+          <div class="glass-card">
+            <div class="section-head"><h3>自定义保护目录</h3></div>
+            <p class="panel-hint">添加你自己的资料文件夹（如学习资料、项目代码），它们将永远不会被清理。</p>
+            <div class="add-protect-row">
+              <button class="btn btn-primary" id="pickDirBtn">选择文件夹</button>
+              <input type="text" id="manualDirInput" placeholder="或直接粘贴完整路径，例如 F:\学习资料">
+              <button class="btn btn-ghost" id="addManualDirBtn">添加</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>自定义目录</th><th>操作</th></tr></thead>
+                <tbody id="customProtectBody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="glass-card rules-card">
+            <div class="section-head"><h3>安全规则</h3></div>
+            <ul class="rule-list">
+              <li>只清理白名单内的临时文件、浏览器缓存、日志转储、更新残留与安装包。</li>
+              <li>文档、图片、视频、桌面、下载、音乐、收藏夹及 OneDrive 重定向目录强制排除。</li>
+              <li>删除前对每个路径重新实时校验，并拦截符号链接、联接点，防止误删到其他盘。</li>
+              <li>被系统占用或无权限的文件自动跳过并在报告中列出，不强制删除。</li>
+              <li>清理前必须二次确认，并显示待清理总大小；清理后生成可导出的 HTML 报告。</li>
+            </ul>
+          </div>
+        </section>
+      </div>
 
-      <!-- 视图 4：清理报告 -->
-      <section class="view" id="view-report">
-        <div class="view-head">
-          <div><h1>清理报告</h1><p class="sub">释放总量 · 分类明细 · C 盘前后对比</p></div>
-          <button class="btn ghost glowable" id="btnExport"><span data-ico="export"></span>导出报告</button>
-        </div>
-        <div id="reportEmpty" class="glass card idle-card">
-          <div class="idle-ico" data-ico="report"></div>
-          <h2>暂无清理报告</h2>
-          <p>完成一次强力清理后，这里会展示释放空间总量、分类明细与 C 盘占用前后对比。</p>
-          <button class="btn primary glowable" id="btnGoScan2">去扫描清理</button>
-        </div>
-        <div id="reportBody" hidden>
-          <div class="report-tabs" id="reportTabs"></div>
-          <div class="report-hero glass card glowable">
-            <div class="freed"><span>本次释放空间</span><b id="rpFreed">—</b><span class="muted" id="rpMeta">—</span></div>
-            <div class="disk-compare">
-              <div class="dc-row"><span class="dc-label">清理前</span><div class="dc-bar"><i id="rpBarBefore"></i></div><b id="rpBeforeTxt">—</b></div>
-              <div class="dc-row"><span class="dc-label">清理后</span><div class="dc-bar after"><i id="rpBarAfter"></i></div><b id="rpAfterTxt">—</b></div>
-              <div class="dc-delta" id="rpDelta">—</div>
-            </div>
-          </div>
-          <div class="glass card glowable">
-            <div class="card-title"><span data-ico="report"></span>分类明细</div>
-            <table class="rp-table"><thead><tr><th>类别</th><th>项目数</th><th>文件数</th><th>释放大小</th><th>占比</th></tr></thead><tbody id="rpCatBody"></tbody></table>
-          </div>
-          <div class="glass card glowable" id="rpFailedCard" hidden>
-            <div class="card-title"><span data-ico="warn"></span>跳过 / 失败项（被占用或无权限，未删除）</div>
-            <div id="rpFailedList"></div>
-          </div>
-        </div>
-      </section>
+      <footer class="statusbar">
+        <span id="sbDisk">C 盘 —</span>
+        <span class="sb-dot"></span>
+        <span id="sbMem">内存 —</span>
+        <span class="sb-spacer"></span>
+        <span id="sbEngine">引擎就绪</span>
+        <span class="sb-dot"></span>
+        <span id="sbVer">v4.0.0</span>
+      </footer>
     </main>
   </div>
 
-  <!-- 状态栏 -->
-  <footer id="statusbar">
-    <span class="sb-item"><i class="dot ok" id="sbDot"></i><span id="sbState">就绪</span></span>
-    <span class="sb-item mono" id="sbScan">未扫描</span>
-    <span class="spacer"></span>
-    <span class="sb-item" id="sbProtect">保护目录 —</span>
-    <span class="sb-item" id="sbMem">内存 —</span>
-    <span class="sb-item" id="sbDisk">C 盘 —</span>
-    <span class="sb-item" id="sbMode">原生桌面版</span>
-    <span class="sb-item demo-flag" id="sbDemo" hidden>演示数据</span>
-  </footer>
-</div>
-
-<!-- 移动端底部导航 -->
-<nav id="tabbar">
-  <button class="tab glowable active" data-view="dashboard"><span data-ico="gauge"></span>仪表</button>
-  <button class="tab glowable" data-view="clean"><span data-ico="broom"></span>清理</button>
-  <button class="tab glowable" data-view="memory"><span data-ico="chip"></span>内存</button>
-  <button class="tab glowable" data-view="report"><span data-ico="report"></span>报告</button>
-</nav>
-
-<!-- 二次确认对话框 -->
-<div class="modal-mask" id="confirmMask" hidden>
-  <div class="modal glass glowable">
-    <div class="modal-ico danger" data-ico="bolt"></div>
-    <h2>确认执行强力清理？</h2>
-    <p>即将永久删除以下所选项目（不经过回收站）：</p>
-    <div class="confirm-total"><b id="cfCount">0</b> 个项目 · 合计 <b id="cfSize">0 B</b></div>
-    <div class="confirm-cats" id="cfCats"></div>
-    <p class="safe-note"><span data-ico="shield"></span>文档 / 图片 / 视频 / 桌面 / 下载等个人目录已被严格排除，不会被删除。</p>
-    <div class="modal-actions">
-      <button class="btn ghost glowable" id="cfCancel">取消</button>
-      <button class="btn danger glowable" id="cfOk">确认清理</button>
+  <!-- 二次确认 -->
+  <div class="modal-mask hidden" id="confirmMask">
+    <div class="modal glass" role="dialog" aria-modal="true">
+      <div class="modal-icon">⚠️</div>
+      <h3>确认强力清理？</h3>
+      <p class="modal-desc">即将删除选中的缓存与临时文件，共 <b id="confirmCount">0</b> 项、约 <b class="warm" id="confirmBytes">0 B</b>。</p>
+      <p class="modal-warn">文档、图片、桌面、下载等个人目录不会被删除；正在使用的文件会自动跳过。此操作不可恢复，建议先关闭正在运行的相关软件。</p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="confirmCancel">再想想</button>
+        <button class="btn btn-danger" id="confirmOk">确认清理</button>
+      </div>
     </div>
   </div>
-</div>
 
-<!-- 清理进度 -->
-<div class="modal-mask" id="cleanMask" hidden>
-  <div class="modal glass">
-    <div class="scan-anim"><i></i><i></i><i></i></div>
-    <h2>正在强力清理…</h2>
-    <p class="mono ellipsis" id="clPath">准备中</p>
-    <div class="pbar"><i id="clPbar"></i></div>
-    <p class="muted" id="clCount">0 / 0</p>
-  </div>
-</div>
-
-<!-- 受保护目录管理 -->
-<div class="modal-mask" id="protectMask" hidden>
-  <div class="modal glass wide glowable">
-    <h2><span data-ico="shield"></span> 受保护目录管理</h2>
-    <p class="muted">以下目录及其全部内容被严格排除。可添加自定义保护目录（如个人素材盘）。</p>
-    <div class="protect-list" id="protectList"></div>
-    <div class="modal-actions">
-      <button class="btn ghost glowable" id="ptAdd"><span data-ico="plus"></span>添加保护目录</button>
-      <button class="btn primary glowable" id="ptClose">完成</button>
+  <!-- 清理进度 -->
+  <div class="modal-mask hidden" id="progressMask">
+    <div class="modal glass small">
+      <h3 id="progressTitle">正在清理…</h3>
+      <div class="progress-track big"><div class="progress-fill" id="cleanFill"></div></div>
+      <div class="progress-text" id="cleanText">准备中…</div>
     </div>
   </div>
-</div>
 
-<!-- 关于 / 安全说明 -->
-<div class="modal-mask" id="aboutMask" hidden>
-  <div class="modal glass glowable">
-    <div class="modal-ico" data-ico="shield"></div>
-    <h2 id="aboutTitle">关于 净盘卫士</h2>
-    <div id="aboutBody" class="about-body"></div>
-    <div class="modal-actions"><button class="btn primary glowable" id="aboutClose">知道了</button></div>
-  </div>
-</div>
-
-<div id="toast"></div>
-<script src="mock.js"></script>
-<script src="app.js"></script>
+  <div class="toast-wrap" id="toastWrap"></div>
+  <script src="app.js"></script>
 </body>
 </html>

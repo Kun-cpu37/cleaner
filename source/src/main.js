@@ -170,6 +170,13 @@ function createWindow() {
       spellcheck: false
     }
   });
+  win.webContents.on('console-message', (_e, level, message) => {
+    const tag = ['log', 'warn', 'error'][level] || 'log';
+    console.log('[renderer:' + tag + ']', message);
+  });
+  win.webContents.on('did-fail-load', (_e, code, desc, url) => {
+    console.error('[did-fail-load]', code, desc, url);
+  });
   win.once('ready-to-show', () => win.show());
   win.on('maximize', () => win.webContents.send('win:state', { maximized: true }));
   win.on('unmaximize', () => win.webContents.send('win:state', { maximized: false }));

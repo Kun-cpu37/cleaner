@@ -1,8 +1,8 @@
 {
   "name": "jingpan-guardian",
   "productName": "净盘卫士",
-  "version": "1.0.0",
-  "description": "净盘卫士 · 强力清理版 —— C 盘强力清理与内存加速（ColorOS 风格浅色玻璃 UI）",
+  "version": "4.0.0",
+  "description": "净盘卫士 · 强力清理版 —— C盘强力清理、安全排除、清理报告与内存监控（ColorOS 浅色玻璃 UI）",
   "main": "src/main.js",
   "author": "JingPan Tools",
   "license": "MIT",
@@ -18,9 +18,9 @@
   },
   "build": {
     "appId": "com.jingpan.guardian",
-    "productName": "JingPanGuardian",
+    "productName": "净盘卫士",
     "directories": {
-      "output": "../dist/builder"
+      "output": "../dist-builder"
     },
     "files": [
       "src/**/*",
@@ -33,12 +33,14 @@
     "afterPack": "build/afterPack.js",
     "electronLanguages": ["zh-CN", "zh-TW", "en-US"],
     "win": {
+      "executableName": "JingPanGuardian",
       "target": [
         { "target": "nsis", "arch": ["x64"] },
         { "target": "zip", "arch": ["x64"] }
       ],
       "icon": "assets/icon.ico",
       "requestedExecutionLevel": "requireAdministrator",
+      "signAndEditExecutable": false,
       "legalTrademarks": "净盘卫士",
       "artifactName": "JingPanGuardian-${version}-${os}-${arch}.${ext}"
     },
